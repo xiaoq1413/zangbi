@@ -12,7 +12,7 @@ const art = A.art.map(a => ({...a, id:String(a.id)}));
 const people = Object.keys(A.people).map(id => ({...A.people[id], id}));
 const places = A.places.map((p,i) => ({...p, id:String(p.id || ('P' + String(i+1).padStart(2,'0')))}));
 const groups = {art, people, places};
-const headings = {art:'古画', people:'神仙', places:'宫观', saved:'收藏'};
+const headings = {art:'古画', people:'神谱', places:'宫观', saved:'收藏'};
 const title = a => a.title || a.name;
 const kind = a => a.kind === '器物' ? '器物' : '古画';
 const known = (a,id) => (a.people || []).includes(id);
@@ -77,25 +77,38 @@ function hero(a) {
     <img src="${esc(a.img)}" loading="eager" fetchpriority="high" alt="${esc(a.title)}局部">
     <div class="wrap">${cloud}<h1>道境图志</h1>
       <p>从古画识神仙，循故事访宫观</p>
-      <a class="enter" href="#viewer/${a.id}">${icon('expand')}展开长卷</a>
+      <div class="doors"><a class="enter" href="#people">查神仙谱系 ${icon('next')}</a><a class="enter" href="#viewer/${a.id}">${icon('expand')}展开长卷</a></div>
       <a class="caption" href="#art/${a.id}">${esc(a.era)}《${esc(a.title)}》局部 ${icon('next')}</a>
     </div></section>`;
 }
 function picture(a,full=false) {
   const many=(a.people||[]).length>1;
-  return `<div class="picture${many?' group-picture':''}"><img loading="lazy" decoding="async" src="${esc(full?a.img:'art/thumb/'+a.id+'.webp')}" alt="${esc(a.title)}">
+  return `<div class="picture${a.side?' leaf '+a.side:''}${many?' group-picture':''}"><img loading="lazy" decoding="async" src="${esc(full?a.img:'art/thumb/'+a.id+'.webp')}" alt="${esc(a.title)}">
     <span>${many?'古画群像':kind(a)+'局部'}</span></div>`;
 }
 function portrait(p,a,full=false) {
+  if(a&&a.id.match(/^B00[1-7]$/)){
+    const pos={B001:[81,63,39,21,4],B002:[73,56,38,19,5],B003:[72,42,16],B004:[81,65,49,35,19],B005:[86,75,60,45,29,12],B006:[75,54,40,23],B007:[86,66,50,25,9]};
+    const center=pos[a.id][a.people.indexOf(p.id)];
+    const left=Math.max(-365,Math.min(0,50-4.65*center));
+    return `<div class="picture detailcut"><img src="${esc(a.img)}" loading="lazy" decoding="async" style="left:${left}%" alt="${esc(p.name)}，${esc(a.title)}局部"><span>手卷局部</span></div>`;
+  }
+  if(a&&a.id==='B010')return `<div class="picture detailcut officers"><img src="${esc(a.img)}" loading="lazy" decoding="async" style="transform:translateY(-${[23,49,77][a.people.indexOf(p.id)]}%)" alt="${esc(p.name)}，三官群像局部"><span>群像局部</span></div>`;
+  if(!a&&!/^D\d\d$/.test(p.id))return `<div class="picture signature"><strong>${esc(p.name)}</strong></div>`;
   const no = Number(p.id.slice(1))-1, cell = no%9;
   return a ? picture(a,full) :
     `<div class="picture painted" role="img" aria-label="${esc(p.name)}，AI 创作示意" style="background-image:url(${no<9?'divine':'sages'}.webp);background-position:${cell%3*50}% ${Math.floor(cell/3)*50}%"><span>AI 创作</span></div>`;
 }
 function figure(p,a,ai) {
+  if(!a&&p.group==='北斗七元与辅弼'){
+    const group=art.find(x=>x.id==='B008');
+    return '<a href="#viewer/B008">'+picture(group,true)+'</a><figcaption><a href="#art/B008">明代北斗群像 · 各星未逐一题名 ↗</a></figcaption>';
+  }
+  if (!a&&!/^D\d\d$/.test(p.id))return '<figcaption class="unknown">本尊独立图像待考，先读传记与出处。</figcaption>';
   const original = !!a && !ai;
   return (original ? `<a href="#viewer/${a.id}" aria-label="放大查看${esc(a.title)}">${portrait(p,a,true)}</a>` : portrait(p,null))
     + `<figcaption>${original ? `<a href="#art/${a.id}">${a.title.startsWith("《") ? esc(a.title) : "《"+esc(a.title)+"》"}${icon('next')}</a>` : 'AI 重彩示意，非馆藏原作'}</figcaption>`
-    + (a ? `<button data-portrait="${p.id}" aria-pressed="${ai}">${icon('view')}${original?'查看 AI 重彩示意':'切回原图'}</button>` : '');
+    + (a && /^D\d\d$/.test(p.id) ? `<button data-portrait="${p.id}" aria-pressed="${ai}">${icon('view')}${original?'查看 AI 重彩示意':'切回原图'}</button>` : '');
 }
 function card(k,a) {
   const name = esc(title(a)), href = '#' + path(k,a.id);
@@ -118,7 +131,60 @@ const empty = (h,p,href,label) => `<div class="blank"><h2>${esc(h)}</h2><p>${esc
   <a href="${href}" class="solid">${esc(label)}</a></div>`;
 const order = ['唐','宋','元','明','清'];
 const label = (k, x) => k==='art' ? (x.era.includes("刊本年代未详")?"刊年待考":order.find(t=>String(x.era).includes(t))||x.era) : k==='people' ? x.group : x.region.split(/[·・]/)[0];
+function treeNav(params) {
+  const code=params.get('branch'), flat=code==='all';
+  const cur=A.trees.find(g=>g.id===code)||A.trees[0];
+  const names=['三清四御','日月星斗','四灵诸宿','雷部护法','山海祠祀','道脉祖师','八仙仙传','人间百业','冥司十王'];
+  const sectionTitle=flat?'全部条目':cur.title;
+  return `<div class="wrap catalogue families">
+    <div class="family-head"><h1>神仙谱系</h1><a href="#people?branch=all" ${flat?'aria-current="true"':''}>全部 ${people.length} 篇 ${icon('next')}</a></div>
+    <div class="branchbar" aria-label="选择谱系">${A.trees.map((t,i)=>`<a href="#people?branch=${t.id}" ${!flat&&t===cur?'aria-current="page"':''}>${esc(names[i]||t.title)}</a>`).join('')}</div>
+    <p class="preface">${flat?'按人物与群像条目收录。故事、图像、课诵均附出处，部分人物尚未找到题名明确的古画。':esc(cur.lead)}</p>
+    ${flat?grid('people',people):`<div class="branches" aria-label="${esc(sectionTitle)}">${cur.groups.map((v,i)=>`<section class="branch"><div><span>第${'一二三四五六七八九十'[i]}组</span><h2>${esc(v.title)}</h2><p>${esc(v.desc)}</p></div><div class="twig">${links(people,v.ids).map(p=>`<a href="#people/${p.id}">${portrait(p,artworks(p.id)[0])}<h3>${esc(p.name)}</h3></a>`).join('')}</div></section>`).join('')}</div>
+    <div class="sources">${cur.ref?ext(...cur.ref):''}</div>`}
+    <p class="hint">按宫观、师承与传说分组，同一人可见于多处。各派奉祀有异。古籍中的仪式、功效与神异故事依原书语境阅读。</p>
+    </div>`;
+}
+function kinship(x) {
+ const rows=[];
+ for(const t of A.trees) for(const v of t.groups) if(v.ids.includes(x.id)){
+   rows.push(`<section class="pathline"><a class="pathlink" href="#people?branch=${t.id}">${esc(t.title)}　/　${esc(v.title)} ${icon('next')}</a><p>${esc(v.desc)}</p>
+    <div>${links(people,v.ids).map(y=>y.id===x.id?`<b>${esc(y.name)}</b>`:`<a href="#people/${y.id}">${esc(y.name)}</a>`).join('')}</div></section>`);
+ }
+ return rows.join('');
+}
+function recite(key,title,scope) {
+ const [text,name,url]=A.readings[key];
+ return `<details class="script"><summary>${esc(title)}<span>${esc(key)}${key==='北斗咒'?'节选':''}</span></summary>
+   <p>${esc(scope)}</p><blockquote>${esc(text)}</blockquote>${ext('《'+name+'》',url)}</details>`;
+}
+function daily(x) {
+ const cross=x.group.includes('十王图');
+ const ode=x.ode?recite(x.ode,/(三官|三茅|雷霆)/.test(x.ode)?'合诰':'宝诰','诰文从皈命礼、功德叙述到末尾尊号，可以分段对读。不同课本存有异文。'):'';
+ const key=x.chant;
+ const scope=key==='北斗咒'?'本节选止于「紫微帝君」，用于对照星名。全文见原经。':key==='土地咒'?'早课所载启请文字，保留原文括注，供文献对读。':'出自道门公共课本，多位人物共用。只选自己明白的句子默读，不必与本篇引文连成一段。';
+ const challenge=cross?'佛画与经文':'在家修习';
+ const label=cross?'佛教十王图专题 · 诵读和观画分开进行。':'编者整理的日课，可只做其中一步。念诵自然换气，不追求遍数。';
+ const plain=x.type.includes('咒文')?'仪式中的节文在此供校读，不接入通用咒，也不据此自行行法。':/诗|小说|史传|敕封|神传|名号|封号|牌文|古籍|民俗|古谣|口称|民间|圣号|神号|祖师语/.test(x.type)?'这段引文按标注体裁读。名号、诗文和史传各有来处，均不能当作专咒。':'引文可独立默读。请以所引经本为准，保留不同版本的读法。';
+ return `<section class="day" tabindex="-1">
+ <h2>${challenge}</h2><p>${label}</p>
+ <section class="verse"><h2>${esc(x.type)} · 本篇选读</h2>
+ <blockquote>${esc(x.mantra)}</blockquote><p>${esc(x.related)}</p></section>
+ <p>${plain}</p>
+ ${ode}
+ ${recite(key,cross?'跨传统对读':key==='北斗咒'?'斗部经咒':key==='土地咒'?'课本原文':'通用课诵',cross?'下列为道教晚课开经文字，用以比较两种传统。与南宋十王佛画和上引佛经分读，不能当作十王咒。':scope)}
+ ${x.id==='Y01'?'<details class="script"><summary>按序查阅<span>六十干支</span></summary><blockquote>'+esc(x.aliases.split(' ').slice(3).join(' '))+'</blockquote></details>':''}
+ <ol class="routine">
+ <li><h3>静心</h3><p>${cross?'先看画上的榜题，再读引文。记下画与经中的称号，把不同的字留在原处。':x.ode?'平坐，放松肩背，静听片刻。展开《'+esc(x.ode)+'》，慢读第一行，找到所礼敬的尊号再往下读。':'端身坐稳，双足放松，任呼吸自然。先看清「'+esc(x.name)+'」的名号和出处，心散时重新读一遍题名。'}</p></li>
+ <li><h3>分句细读</h3><p>${esc(x.reading)}</p></li>
+ <li><h3>静观与体会</h3><p>${esc(x.focus)}</p></li>
+ <li><h3>在生活里试一次</h3><p>${esc(x.practice)}</p></li>
+ </ol>
+ <p class="closing">读毕静坐片刻，晚上再想一想，今天哪一刻用上了这句话？有不明之处，先查原文。正式科仪与法诀须依所学传承。</p></section>`;
+}
+
 function collection(k,params,home) {
+  if(k==='people'&&!params.has('group'))return treeNav(params);
   const items = groups[k], vals = [...new Set(items.map(x=>label(k,x)).filter(Boolean))];
   if(k==='art') vals.sort((a,b)=>(order.indexOf(a)<0?9:order.indexOf(a))-(order.indexOf(b)<0?9:order.indexOf(b)));
   const filters = k==='art' && items.some(x=>x.kind==='器物') ? vals.concat(['器物']) : vals;
@@ -145,7 +211,7 @@ function matches(query) {
   const q = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!q.length) return `<div class="suggest"><h2>试试搜索</h2>${['仙山图','八仙','真武','太上老君','永乐宫'].map(w=>`<a href="#search?q=${encode(w)}">${w}</a>`).join('')}</div>`;
   return multi((x,k)=>{
-    const source = [x.name,x.title,x.icon,x.author,x.region,x.era,x.medium,x.museum,x.group,x.ask,x.mantra,x.type,x.place,x.story,x.desc,x.related,x.practice,x.see,
+    const source = [x.name,x.title,x.icon,x.author,x.region,x.era,x.medium,x.museum,x.group,x.ask,x.mantra,x.type,x.place,x.story,x.desc,x.related,x.practice,x.see,x.aliases,x.reading,x.ode,x.chant,k==='people'?A.trees.flatMap(t=>t.groups.filter(g=>g.ids.includes(x.id)).map(g=>g.title+' '+t.title)).join(' '):'',
       k==='art'?kind(x):headings[k],...links(people,x.people).map(p=>p.name)].join(' ').toLowerCase();
     return q.every(s=>source.includes(s));
   })||empty('没有找到相关条目','试试简短的人名、画名、宫观或朝代。','#search','清空搜索');
@@ -171,7 +237,7 @@ function dossier(k,x) {
     <h1>${esc(title(x))}</h1>
     ${a?`<p class="holding">${esc(x.museum)}</p>
       <div class="origin">${ext('查看原作',x.url)}</div>`:''}
-    ${tools(k,x.id)}
+    ${tools(k,x.id)}${person?'<div class="subjump"><button data-jump=".day">直达修习 ↓</button><button data-jump=".pathline">查看谱系 ↓</button></div>':''}
   </div>`;
   const visual = a ?
     `<a class="original" href="#viewer/${x.id}"><img src="${esc(x.img)}" alt="${esc(x.title)}全图"><span>${icon('expand')}放大看全图</span></a>`
@@ -180,10 +246,8 @@ function dossier(k,x) {
     <div class="sources"><h2>图像出处</h2>${ext(x.museum+' · '+x.title,x.url)}
       ${x.license?ext('图像许可 · '+x.license,x.licenseUrl):''}</div>` :
     person ? `<h2>${esc(x.ask)}</h2><p>${esc(x.story)}</p>
-    <h2>图像辨识</h2><p>${esc(x.icon)}</p>
-    <section class="verse"><h2>${esc(x.type)}原文</h2>
-      <blockquote>${esc(x.mantra)}</blockquote><p>${esc(x.related)}</p></section>
-    <h2>日用修习</h2><p>${esc(x.practice)}</p>
+    <h2>识像与来历</h2><p>${esc(x.icon)}</p>
+    ${daily(x)}<h2>在谱系中</h2>${kinship(x)}
     <h2>相关地点</h2><p>${esc(x.place)}</p>` :
     `<h2>宫观故事</h2><p>${esc(x.story)}</p><h2>到此看什么</h2><p>${esc(x.see)}</p>`;
   return `<article class="wrap dossier ${k}entry">
@@ -362,7 +426,10 @@ function copyLink() {
 document.addEventListener('click',ev=>{
   const el=ev.target.closest('a,button');
   if(!el||ev.defaultPrevented||ev.button>0||ev.ctrlKey||ev.metaKey||ev.altKey||ev.shiftKey)return;
-  if(el.dataset.back) {
+  if(el.dataset.jump) {
+    const dest=main.querySelector(el.dataset.jump);
+    if(dest){dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView({block:'start'});}
+  } else if(el.dataset.back) {
     if(history.state && history.state.from) history.back();
     else {history.replaceState(null,'','#'+el.dataset.back);render();}
   } else if(el.dataset.portrait) {
