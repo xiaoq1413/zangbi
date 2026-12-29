@@ -15,16 +15,16 @@ function personOnWork(w){
 }
 const artPick=['F001','P044','P023','P004','P012','P001','P010','P008','P210','P036','P005','P003','P076','P020','P027'];
 const coverWork=p=>profileWorks[p.id].find(w=>w.id.startsWith('C99')&&w.id.length===6)||profileWorks[p.id].find(w=>w.id==='C155774')||profileWorks[p.id].find(w=>w.group==='museum')||profileWorks[p.id].find(w=>w.group==='local')||profileWorks[p.id].find(w=>w.title.includes(p.name))||profileWorks[p.id][0];
-function illustration(p,mode='colour'){
+function illustration(p,mode='colour',thumb=false){
  const pos=coverIds.indexOf(p.id),w=coverWork(p);
  if(mode==='colour'&&pos!==-1)return ['<span class="painted" role="img" aria-label="'+esc(p.name)+'重彩创作" style="background-image:url(assets/newar-0'+(1+Math.floor(pos/9))+'.webp);background-position:'+((pos%3)*50)+'% '+(Math.floor(pos/3)%3*50)+'%"></span>','尼泊尔风格重彩 · AI 示意'];
- if(p.id==='F001')return ['<img src="assets/museum/cundi.jpg" alt="明人画准提菩萨">','明人画准提菩萨 · 台北故宫'];
+ if(p.id==='F001')return ['<img src="'+(thumb?'assets/museum/thumb/cundi.webp':'assets/museum/cundi.jpg')+'" alt="明人画准提菩萨">','明人画准提菩萨 · 台北故宫'];
  const src=mode==='bronze'?null:w;
- const img=src?src.img:p.preview;
+ const img=src?(thumb?museumThumb(src.img):src.img):p.preview;
  return ['<span class="ghost">'+seal+'</span><img loading="lazy" alt="'+esc(src?src.title:p.name)+'" src="'+esc(img)+'">',src?(src.group==='index'?'观藏 · 壁画':src.group==='local'?'壁画实景':src.sub.split(' · ').slice(0,2).join(' · ')):'观藏 · 造像']
 }
 function readingEntry(){
- return '<section class="shelf">'+btn('figure','<img src="assets/museum/cundi.jpg" alt=""><span><small>主尊故事　/　准提佛母</small><strong>一面镜子，如何成为一座坛？</strong></span>'+icon('arrow',22),'','F001')+btn('nav','浏览 98 篇 '+icon('right',14),'','people')+'</section>'
+ return '<section class="shelf">'+btn('figure','<img src="assets/museum/thumb/cundi.webp" alt=""><span><small>主尊故事　/　准提佛母</small><strong>一面镜子，如何成为一座坛？</strong></span>'+icon('arrow',22),'','F001')+btn('nav','浏览 98 篇 '+icon('right',14),'','people')+'</section>'
 }
 let personGroup='全部',personMode='colour',personQuery='';
 function people(){
@@ -35,7 +35,7 @@ function people(){
  if(term)list.sort((a,b)=>Number(norm(b.name).includes(term))-Number(norm(a.name).includes(term)));
  if(personMode==='works'&&!term)list.sort((a,b)=>{let score=p=>artPick.includes(p.id)?artPick.indexOf(p.id):profileWorks[p.id].some(w=>w.group!=='index')?15:profileWorks[p.id].length?20:25;return score(a)-score(b)});
  $('.subNote').innerHTML='<small>'+(personMode==='colour'?'27 幅尼泊尔风格 AI 重彩示意':personMode==='works'?'从同一尊像看不同的画派与材质。部分图录需联网。':'人物原图来自观藏，另附准提特别篇。')+'</small>'+btn('figure','读准提篇 '+icon('right',13),'source','F001');
- $('.persons').innerHTML=list.map(p=>{let [pic,caption]=illustration(p,personMode);
+ $('.persons').innerHTML=list.map(p=>{let [pic,caption]=illustration(p,personMode,true);
  return btn('figure','<figure>'+pic+'</figure><small>'+esc(caption)+'</small><div>'+esc(p.name)+icon('arrow',17)+'</div><span class="ask">'+esc(READINGS[p.id].ask)+'</span>','',p.id)}).join('')||'<p>没有匹配的人物。'+btn('clearPeople','重置筛选','source')+'</p>'
  };
  actions.clearPeople=()=>{personGroup='全部';personQuery='';people()};

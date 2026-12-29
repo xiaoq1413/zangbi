@@ -81,19 +81,19 @@ function hero(a) {
       <a class="caption" href="#art/${a.id}">${esc(a.era)}《${esc(a.title)}》局部 ${icon('next')}</a>
     </div></section>`;
 }
-function picture(a) {
+function picture(a,full=false) {
   const many=(a.people||[]).length>1;
-  return `<div class="picture${many?' group-picture':''}"><img loading="lazy" decoding="async" src="${esc(a.img)}" alt="${esc(a.title)}">
+  return `<div class="picture${many?' group-picture':''}"><img loading="lazy" decoding="async" src="${esc(full?a.img:'art/thumb/'+a.id+'.webp')}" alt="${esc(a.title)}">
     <span>${many?'古画群像':kind(a)+'局部'}</span></div>`;
 }
-function portrait(p,a) {
+function portrait(p,a,full=false) {
   const no = Number(p.id.slice(1))-1, cell = no%9;
-  return a ? picture(a) :
+  return a ? picture(a,full) :
     `<div class="picture painted" role="img" aria-label="${esc(p.name)}，AI 创作示意" style="background-image:url(${no<9?'divine':'sages'}.webp);background-position:${cell%3*50}% ${Math.floor(cell/3)*50}%"><span>AI 创作</span></div>`;
 }
 function figure(p,a,ai) {
   const original = !!a && !ai;
-  return (original ? `<a href="#viewer/${a.id}" aria-label="放大查看${esc(a.title)}">${portrait(p,a)}</a>` : portrait(p,null))
+  return (original ? `<a href="#viewer/${a.id}" aria-label="放大查看${esc(a.title)}">${portrait(p,a,true)}</a>` : portrait(p,null))
     + `<figcaption>${original ? `<a href="#art/${a.id}">${a.title.startsWith("《") ? esc(a.title) : "《"+esc(a.title)+"》"}${icon('next')}</a>` : 'AI 重彩示意，非馆藏原作'}</figcaption>`
     + (a ? `<button data-portrait="${p.id}" aria-pressed="${ai}">${icon('view')}${original?'查看 AI 重彩示意':'切回原图'}</button>` : '');
 }

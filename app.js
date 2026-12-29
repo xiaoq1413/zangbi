@@ -77,7 +77,8 @@ function home(h=true){
  main.innerHTML=(h?'<section id="hero"></section>'+readingEntry():'')+'<section class="wrap" id="library"></section>';if(h)hero();collection();
 }
 function dataFor(g){return g==='saved'?[...new Set([...favorites,...Object.keys(notes).filter(k=>notes[k]&&byId[k])])].map(id=>byId[id]):g==='index'?index:g==='museum'?museum:g==='all'?all:order}
-function card(x){return '<article class="card"><button class="artBtn" data-act="open" data-v="'+x.id+'"><div class="thumb '+x.group+'"><span class="missing">'+esc(x.id)+' · 前往原站查看 ↗</span><img loading="lazy" decoding="async" style="object-position:50% '+(x.focus||45)+'%" src="'+esc(x.img)+'" alt="'+esc(x.title)+'"></div><h3 title="'+esc(x.title)+'">'+esc(x.title)+'</h3><p>'+esc(x.sub)+'</p></button>'+heart(x.id,'cardFav')+'</article>'}
+function museumThumb(url){return /^assets\/museum\/[^/]+\.(jpg|webp)$/.test(url)?url.replace('museum/','museum/thumb/').replace(/\.jpg$/,'.webp'):url}
+function card(x){return '<article class="card"><button class="artBtn" data-act="open" data-v="'+x.id+'"><div class="thumb '+x.group+'"><span class="missing">'+esc(x.id)+' · 前往原站查看 ↗</span><img loading="lazy" decoding="async" style="object-position:50% '+(x.focus||45)+'%" src="'+esc(museumThumb(x.img))+'" alt="'+esc(x.title)+'"></div><h3 title="'+esc(x.title)+'">'+esc(x.title)+'</h3><p>'+esc(x.sub)+'</p></button>'+heart(x.id,'cardFav')+'</article>'}
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.hidden=true;e.target.parentNode.classList.add('noart')}},true);
 function options(arr,chosen,first){return '<option value="">'+first+'</option>'+[...new Set(arr)].sort((a,b)=>a.localeCompare(b,'zh')).map(s=>'<option '+(s===chosen?'selected':'')+' value="'+esc(s)+'">'+esc(s)+'</option>').join('')}
 

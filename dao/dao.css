@@ -255,4 +255,4 @@ footer a{padding:10px 0}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
 
-.portrait .picture img[src="art/D18.webp"],.people .picture img[src="art/D18.webp"]{object-position:82% 34%;transform-origin:82% 34%;transform:scale(1.7)}
+.portrait .picture img[src="art/D18.webp"],.people .picture img[src="art/thumb/D18.webp"]{object-position:82% 34%;transform-origin:82% 34%;transform:scale(1.7)}
