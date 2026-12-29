@@ -1,0 +1,71 @@
+.tba-map {
+  --tba-gold: #eac784;
+  position:relative; width:100%; height:100%; overflow:hidden;
+  isolation:isolate; user-select:none; touch-action:none; cursor:grab;
+  background:#14282b; color:#f0ebda; font:inherit; text-align:left;
+}
+.tba-map.is-panning, .tba-map.is-panning * { cursor:grabbing }
+.tba-map canvas,.tba-pins,.tba-map::after {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.tba-map::after {
+  content:""; z-index:0;
+  background:radial-gradient(ellipse at center, transparent 45%, rgba(5,17,19,.38) 110%);
+  box-shadow:inset 0 0 0 1px #e6d9b91f;
+}
+.tba-map button {
+  all:unset; display:grid; place-items:center; box-sizing:border-box;
+  cursor:pointer; pointer-events:auto; -webkit-tap-highlight-color:transparent;
+}
+.tba-map button:focus-visible,.tba-map:focus-visible {outline:2px solid var(--tba-gold); outline-offset:-2px}
+.tba-map [hidden] {display:none!important}
+.tba-pins {z-index:1}
+.tba-map .tba-pin {
+  position:absolute; width:40px; height:40px; margin:-20px 0 0 -20px;
+  color:#f8f3e0; border-radius:50%; white-space:nowrap;
+}
+.tba-map .tba-pin[aria-pressed=true],.tba-map .tba-pin:hover,.tba-map .tba-pin:focus-visible {
+  z-index:2; color:var(--tba-gold);
+}
+.tba-pin .tba-dot {
+  display:grid; place-items:center; box-sizing:border-box; width:14px; height:14px;
+  background:currentColor; border:3px solid #163132; border-radius:50%;
+  box-shadow:0 0 0 1px currentColor,0 2px 6px #061413ad;
+  transition:transform .15s ease; pointer-events:none;
+}
+.tba-pin.is-group .tba-dot {
+  width:29px; height:29px; background:#172f31; border:1px solid currentColor;
+  box-shadow:0 0 0 4px #d4e3d11c, 0 2px 7px #061414aa;
+  font:600 13px/1 system-ui,sans-serif;
+}
+.tba-pin:hover .tba-dot,.tba-pin:focus-visible .tba-dot { transform:scale(1.12) }
+.tba-pin[aria-pressed=true] .tba-dot {
+  width:21px; height:21px; background:var(--tba-gold); border:4px solid #162623;
+  box-shadow:0 0 0 1px var(--tba-gold),0 0 0 6px #eac78438,0 0 15px #142121;
+}
+.tba-pin.is-group[aria-pressed=true] .tba-dot { width:30px; height:30px; color:#192b29; border-width:2px }
+.tba-pin .tba-label {
+  position:absolute; display:block; height:22px; color:inherit; text-align:center;
+  font-weight:500; font-size:12px; line-height:22px; letter-spacing:.03em;
+  text-shadow:0 1px 3px #06191d,0 0 5px #06191d,0 0 8px #06191d;
+}
+.tba-pin[aria-pressed=true] .tba-label {
+  color:#ffe3a9; font-weight:600; background:#132524ef; border-radius:3px;
+  box-shadow:inset 0 0 0 1px #eac78455;
+}
+.tba-tools {
+  position:absolute; bottom:32px; right:14px; display:grid; z-index:3; background:#102526ed;
+  border:1px solid #d5dcca4d; border-radius:5px; overflow:hidden; box-shadow:0 3px 10px #0419193d;
+}
+.tba-tools button {width:35px; height:35px; color:#f3efdf}
+.tba-tools button + button {border-top:1px solid #d5dcca30}
+.tba-tools button:hover {background:#47615a77; color:var(--tba-gold)}
+.tba-tools svg {width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.5}
+.tba-north {
+  position:absolute; z-index:1; right:23px; top:16px; text-align:center;
+  color:#d9d9bb; font:11px/1 Georgia,serif; pointer-events:none;
+}
+.tba-north svg {display:block; width:18px; height:27px; margin-top:4px}
+.tba-credit {
+  position:absolute; right:0; bottom:0; z-index:3; padding:3px 8px;
+  font:10px/1.25 system-ui,sans-serif; color:#d3dacf; background:#122220cc;
+}
+.tba-credit a {color:inherit; text-decoration:underline}
