@@ -4,16 +4,6 @@ const where=s=>DB.places.find(x=>x.name===s);
 const locBtn=t=>where(t)||all.some(x=>match(x,t))?btn(where(t)?'mapPlace':'query',icon(where(t)?'pin':'search',14)+esc(t),'soft',t):'<span class="nomatch">'+esc(t)+'</span>';
 const traditionBtn=t=>DB.sects.some(x=>x.name===t)?btn('tradition',esc(t),'soft',t):link(source('sect',(DB.records['教派'].find(s=>s.name===t)||{}).id),t,'soft');
 function related(x){return '<div class="chips">'+(x.places||[]).map(locBtn).join('')+(x.sects||[]).map(traditionBtn).join('')+'</div>'}
-function people(){
- main.innerHTML='<section class="wrap">'+heading('神明与上师','从像名查找壁画和馆藏。人物分类、藏文名与联网配图来自观藏。','97 位')+'<div class="bar groups">'+['全部','佛','菩萨','本尊','女尊','护法','上师'].map((s,i)=>btn('people',s,!i?'on':'',s)).join('')+'<input id="who" type="search" placeholder="查找人物" aria-label="查找人物"></div><div class="persons"></div></section>';
- let val='全部';const filter=()=>{const list=figures.filter(x=>(val==='全部'||x.type===val)&&norm(x.name+x.tib).includes(norm($('#who').value)));
- $('.persons').innerHTML=list.map(x=>btn('figure','<figure><img loading="lazy" alt="'+esc(x.name)+'" src="'+esc(x.preview)+'"></figure><small>'+esc(x.type)+'　'+esc(x.id)+'</small><div>'+esc(x.name)+icon('arrow',17)+'</div><span lang="bo">'+esc(x.tib)+'</span>','',x.id)).join('')||'<p>没有匹配的人物</p>'};
- actions.people=(v,b)=>{val=v;$$('.groups button').forEach(t=>t.classList.toggle('on',b===t));filter()};$('#who').oninput=filter;filter()
-}
-function figure(id){
- const x=figures.find(x=>x.id===id),hits=all.filter(y=>match(y,x.name));
- popup('<div class="eyebrow">'+x.type+' · '+x.id+'</div><h2>'+esc(x.name)+'</h2><p lang="bo">'+esc(x.tib)+'</p>'+link(source('deity',x.id),'观藏人物档案')+'<h4>名称与别名匹配 · '+hits.length+' 件</h4>'+hits.slice(0,7).map(y=>btn('open','<span>'+esc(y.title)+'</span><small>'+esc(y.place)+'</small>','row',y.id)).join('')+(hits.length?btn('query','浏览全部匹配作品 '+icon('arrow'),'primary',x.name):'<p>目前未找到相关图目，可查看观藏人物档案。</p>'));
-}
 function places(s){
  const list=DB.places,start=Math.max(0,list.findIndex(x=>x.name===s));
  main.innerHTML='<section class="wrap">'+heading('寺庙与遗址','沿山脉与河谷，查看七地市的 20 处地标。地形与位置仅供导览。','地理图谱')+'<div class="geo"><div id="map"></div><div id="placeInfo"></div></div><div class="locations">'+[...new Set(list.map(x=>x.region))].map(r=>'<div><h4>'+esc(r)+'</h4>'+list.filter(x=>x.region===r).map(x=>btn('place',esc(x.name),'',list.indexOf(x))).join('')+'</div>').join('')+'</div><details class="siteIndex"><summary>按目录地点找画　·　'+new Set(index.map(x=>x.place).filter(n=>n!=='地点待考')).size+' 处</summary><div class="chips">'+[...new Set(index.map(x=>x.place))].sort((a,b)=>a.localeCompare(b,'zh')).map(t=>btn('siteFilter',esc(t)+' '+index.filter(x=>x.place===t).length,'soft',t)).join('')+'</div></details></section>';
@@ -40,7 +30,7 @@ function timeline(s){
  main.innerHTML='<section class="wrap">'+heading('壁画年代记','从七世纪的大昭寺，到古格五殿的保护。年代对应这段历史，画作的绘制时间可能更晚。','历史')+'<div class="bar groups">'+btn('time','图志导读　22','on')+btn('extHistory','观藏事件　33')+(s?btn('time',esc(s)+' '+icon('close',14),'soft'):'')+'</div><section class="timeline">'+(list.length?list.map(x=>'<article><div class="period">'+esc(x.period)+'</div><div><h2>'+esc(x.title)+'</h2><p>'+esc(x.desc)+'</p>'+related(x)+link(x.source,x.sourceTitle)+'</div></article>').join(''):'<p>这条传承还没有独立的历史节点。</p>'+btn('time','查看所有节点','primary'))+'</section></section>'
 }
 function about(){
- popup('<div class="eyebrow">西藏壁画与喜马拉雅艺术</div><h2>关于藏壁图志</h2><p>这是一部独立制作的看画手册。18 张壁画和现场图片来自维基共享资源，另有 18 件克利夫兰艺术博物馆开放藏品。每件的详情底部可查作者、原图与许可。导览文字依据图像撰写。</p><p>观藏目录收录本次可见的 1,544 条作品索引、97 位神明与上师、19 条传承及 33 条事件。保留原站的名称与归类，未逐件鉴定。联网预览由原站提供，可能变更或失效，图像权利归原权利人。这里不代表观藏或馆方。</p><p>收藏与笔记只存在当前浏览器，移动文件或清理缓存前请先导出。按 / 搜索，方向键换画，Esc 返回。手机双指缩放。</p><h4>产品参考与资料</h4>'+
+ popup('<div class="eyebrow">西藏壁画与喜马拉雅艺术</div><h2>关于藏壁图志</h2><p>这是一部独立制作的看画手册。18 张壁画和现场图片来自维基共享资源，另收录克利夫兰艺术博物馆开放藏品 33 件、台北故宫博物院藏准提像一幅，以及大都会艺术博物馆等来源的 10 幅古画与图版。每件的详情底部可查作者、原图与许可。导览文字依据图像撰写。</p><p>观藏目录收录本次可见的 1,544 条作品索引、97 位神明与上师、19 条传承及 33 条事件。保留原站的名称与归类，未逐件鉴定。联网预览由原站提供，可能变更或失效，图像权利归原权利人。这里不代表观藏或馆方。另编准提佛母专题。尼泊尔风格重彩封面为 AI 创作示意，细部以有出处的原作为准。</p><p>收藏与笔记只存在当前浏览器，移动文件或清理缓存前请先导出。按 / 搜索，方向键换画，Esc 返回。手机双指缩放。</p><h4>产品参考与资料</h4>'+
  [['https://guanzang.com/','观藏 · 壁画及人物索引'],['https://cave17.e-dunhuang.com/','数字敦煌 · 专题导览'],['https://rubinmuseum.org/projecthimalayanart/','鲁宾博物馆 · 地图与历史'],['https://www.himalayanart.org/','喜马拉雅艺术资源 · 分类检索'],['https://artsandculture.google.com/story/tAWxiq4aJtXv5w','Google 艺术与文化 · 局部阅读'],['https://iiif.io/get-started/iiif-viewers/','Mirador · 并排比对'],['https://whav.univie.ac.at/','维也纳大学 · 西喜马拉雅档案'],['https://www.clevelandart.org/open-access','克利夫兰艺术博物馆 · 开放计划'],['https://registry.opendata.aws/terrain-tiles/','Mapzen Terrain Tiles · 地形数据'],['https://github.com/tilezen/joerd/blob/master/docs/attribution.md','地形署名 · USGS、NOAA'],['https://www.openstreetmap.org/copyright','© OpenStreetMap 贡献者'],['https://whc.unesco.org/en/list/707/maps/','联合国教科文组织 · 地图']].map(([u,t])=>link(u,t,'row')).join('')+'<h4>图像署名与许可</h4>'+[...murals,...museum].map(x=>'<p>'+esc(x.title)+'</p>'+credits(x)).join(''))
 }
 Object.assign(actions,{siteFilter:v=>{route('home','index');showFilter=true;place=v;collection()},figure,mapPlace:v=>route('places','local','',v),tradition:v=>route('sects','local','',v),time:v=>route('history','local','',v),extHistory:()=>{
@@ -63,7 +53,9 @@ function tours(which=''){
 }
 Object.assign(actions,{milaPair:()=>{current=byId.M337;compareId='M338';synced=false;viewer()},tour:v=>tours(v),firstTwo:()=>{current=items[0];compareId=items[1].id;synced=false;viewer()}});
 function start(){
- const s=location.hash.slice(1);
+ const s=location.hash.slice(1), fid=s.startsWith('figure-')?s.slice(7):(!s&&new URLSearchParams(location.search).get('figure'));
+ if(s==='ancient'){personMode='works';route('people');return}
+ if(fid&&Object.hasOwn(READINGS,fid)){route('people');figure(fid);return}
  if(/^tour[1-5]$/.test(s))route('tours','local','',+s.slice(-1)-1);
  else if(Object.hasOwn(navs,s))route(s);
  else{route('home');if(/^([ACM]\d+)$/.test(s)&&byId[s])openWork(s)}
@@ -73,17 +65,18 @@ function start(){
 
 // Store only reading position and catalogue keys. Private comparison files stay in memory.
 function snapshot(){
- return {v:1,page,group,q,place,kind,dense,showFilter,limit,slide,activeAnchor,activeTour,id:(current&&current.id)||'',pair:compareId==='localFile'?'':compareId,y:scrollY}
+ return {v:1,personMode,personGroup,personQuery,fig:box.open&&box.querySelector('[data-portrait]')?box.querySelector('[data-portrait]').dataset.portrait:'',page,group,q,place,kind,dense,showFilter,limit,slide,activeAnchor,activeTour,id:(current&&current.id)||'',pair:compareId==='localFile'?'':compareId,y:scrollY}
 }
 function remember(push){
- const h=snapshot(),part=h.id|| (page==='tours'?'tour'+(activeTour+1):page);
+ const h=snapshot(),part=h.fig?'figure-'+h.fig:h.id|| (page==='tours'?'tour'+(activeTour+1):page==='people'&&personMode==='works'?'ancient':page);
  try{history[push?'pushState':'replaceState'](h,'','#'+part)}catch{}
 }
 function restore(h){
  if(!h||h.v!==1||!Object.hasOwn(navs,h.page)){start();return}
- slide=h.slide;dense=h.dense;route(h.page,h.group,h.q,h.page==='tours'?h.activeTour:h.activeAnchor);
+ personMode=h.personMode||'colour';personGroup=h.personGroup||'全部';personQuery=h.personQuery||'';slide=h.slide;dense=h.dense;route(h.page,h.group,h.q,h.page==='tours'?h.activeTour:h.activeAnchor);
  if(page==='home'){place=h.place;kind=h.kind;showFilter=h.showFilter;limit=h.limit;collection()}
  if(h.id&&byId[h.id]){current=byId[h.id];compareId=byId[h.pair]?h.pair:'';synced=false;viewer()}
+ if(h.fig&&Object.hasOwn(READINGS,h.fig))figure(h.fig);
  requestAnimationFrame(()=>scrollTo(0,h.y))
 }
 history.scrollRestoration='manual';
@@ -96,9 +89,11 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-act]');if(!b||!actions[b.dataset.act])return;
  const a=b.dataset.act;
- if(['nav','saved','tab','query','mapPlace','tradition','time','tour','siteFilter','open','firstTwo','milaPair','clear'].includes(a))remember(true);
- else if(['layout','slide','step','more','filter','resetFilter','place','closeLens','back','pair'].includes(a))remember(false)
+ if(['figure','materialCompare','nav','saved','tab','query','mapPlace','tradition','time','tour','siteFilter','open','firstTwo','milaPair','clear'].includes(a))remember(true);
+ else if(['showStyle','closeBox','layout','slide','step','more','filter','resetFilter','place','closeLens','back','pair'].includes(a))remember(false)
 });
 document.addEventListener('change',e=>{if(['region','kind'].includes(e.target.id))remember(false)});
 window.addEventListener('pagehide',()=>remember(false));
 lens.addEventListener('cancel',()=>remember(false));
+
+box.addEventListener('close',()=>{if(!box.open&&history.state&&history.state.fig)remember(false)});

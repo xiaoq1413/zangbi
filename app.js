@@ -27,14 +27,17 @@ const defs=[
 ['绿度母','唐卡'],['噶举派双师像','布本 · 帕木竹巴'],['观世音菩萨','象牙雕'],['帕木竹巴','鎏金铜像'],['持莲观音','黄铜镶金银'],['毗卢遮那佛呈金刚萨埵相','布本 · 大日如来'],['金刚亥母','鎏金铜像'],['十一面千手观音','布本'],['弥勒佛坐像','铜像'],['释迦牟尼说法图','灌顶卡 · 托林寺'],['六字观音像','高岭土'],['金刚手与大鹏鸟','绢画'],['文殊菩萨','棉布墨绘'],['宗喀巴大师','棉布金彩'],['弥勒与众菩萨','刺绣'],['曼荼罗','布面设色'],['金刚总持与无我母等','布本金彩'],['六字观音坛城','木雕']
 ];
 const murals=DB.local.map((x,i)=>({...x,...DB.guides[i],id:'A'+(i+1),group:'local',img:art('assets/commons/'+x.file),sub:x.region+' · '+x.place,kind:i>=16?'建筑现场':'壁画',focus:[40,3,50,9,53,12,29,24,25,50,36,32,27,37,49,35,50,49][i]}));
-const museum=DB.museum.map((x,i)=>({...x,orig:x.title,title:defs[i][0],sub:defs[i][1]+' · '+x.creation_date,kind:defs[i][1].split(' · ')[0],place:'克利夫兰艺术博物馆',group:'museum',id:'C'+x.id,source:x.url,img:art('assets/museum/'+x.id+'.jpg'),license:'CC0',licenseUrl:'https://www.clevelandart.org/open-access',author:'The Cleveland Museum of Art · '+x.accession_number}));
+for(const x of window.COMPARANDA)defs.push([x.label,x.caption]);
+const museum=DB.museum.concat(window.COMPARANDA).map((x,i)=>({...x,orig:x.title,title:defs[i][0],sub:defs[i][1]+' · '+x.creation_date,kind:defs[i][1].split(' · ')[0],place:'克利夫兰艺术博物馆',group:'museum',id:'C'+x.id,source:x.url,img:art('assets/museum/'+x.id+'.jpg'),license:'CC0',licenseUrl:'https://www.clevelandart.org/open-access',author:'The Cleveland Museum of Art · '+x.accession_number}));
+museum.push({group:'museum',id:'C5508',title:'明人画准提菩萨',sub:'描金 · 明代',place:'台北故宫博物院',kind:'古画',orig:'明人畫準提菩薩　軸',technique:'明代 · 故畫001375',source:'https://digitalarchive.npm.gov.tw/Collection/Detail/5508?dep=P',img:art('assets/museum/cundi.jpg'),author:'佚名 · 维基共享资源',license:'公版图源',licenseUrl:'https://commons.wikimedia.org/wiki/File:明人畫_準提佛母像.jpg',figureId:'F001'});
+museum.push(...window.OLDWORKS);
 const mila={M1352:['1645—1648年','西日光殿','勉唐派'],M123:['15世纪','集会大殿经堂西壁南端'],M236:['15世纪以后','主殿北壁'],M337:['年代不详','释迦室利修行室北壁西侧'],M338:['年代不详','释迦室利修行室北壁东侧']};
 const index=DB.records['壁画'].map(x=>{
  const [kind,who]=Object.entries(x.meta).find(([k])=>k!=='存放寺庙')||['未分类',''];
  let place=x.meta['存放寺庙'];if(!place||place==='—')place='地点待考';
  return {group:'index',id:x.id,title:x.name,kind,who,place,sub:place+' · '+(who||x.id),source:source('mural',x.id),img:x.preview,author:'观藏 · 壁画 '+x.id};
 });
-const figures=DB.records['神明'].map((x,i)=>({...x,type:i<14?'佛':i<25?'菩萨':i<34?'本尊':i<49?'女尊':i<69?'护法':'上师'}));
+const figures=DB.records['神明'].map((x,i)=>({...x,type:i<14?'佛':i<25?'菩萨':i<34?'本尊':i<49?'女尊':i<69?'护法':'上师'})).concat([{id:'F001',name:'准提佛母',type:'女尊',tib:'',preview:''}]);
 const order=[1,2,3,5,0,6,8,4,9,10,11,7,12,15,13,14,16,17].map(i=>murals[i]);
 const all=[...order,...museum,...index], byId=all.reduce((r,x)=>{r[x.id]=x;return r},Object.create(null));
 const norm=t=>String(t).toLowerCase().replace(/[\s·，。、]/g,'').replaceAll('古格王国遗址','古格').replaceAll('古格王宫遗址','古格').replaceAll('昌都强巴林寺','强巴林寺').replaceAll('密勒日巴','米拉日巴').replaceAll('观世音菩萨','观音').replaceAll('释迦牟尼佛','释迦牟尼').replaceAll('弥勒菩萨','弥勒').replaceAll('弥勒佛','弥勒').replaceAll('宗喀巴大师','宗喀巴').replaceAll('莲花生大士','莲花生').replaceAll('大日如来','毗卢遮那佛').replaceAll('曼荼罗','坛城');
@@ -71,7 +74,7 @@ function hero(){
  $('#hero').innerHTML='<div class="scene s'+slide+'"><img alt="'+title+'" src="'+x.img+'"></div><div class="shade"></div><div class="heroCopy"><div class="eyebrow"><i></i> 本期导览　/　0'+(slide+1)+'</div><h1>'+title+'</h1><div class="loc">'+icon('pin',16)+x.region+'　·　'+place+'</div><p>'+copy+'</p><div class="actions">'+btn('open',icon('focus')+'入画细看','primary',x.id)+heart(x.id,'circle')+'</div></div><div class="switcher">'+btn('slide',icon('left'),'circle',-1,'上一幅')+'<div class="plate">0'+(slide+1)+'<i></i><span>03</span></div>'+btn('slide',icon('right'),'circle',1,'下一幅')+'</div>';
 }
 function home(h=true){
- main.innerHTML=(h?'<section id="hero"></section>':'')+'<section class="wrap" id="library"></section>';if(h)hero();collection();
+ main.innerHTML=(h?'<section id="hero"></section>'+readingEntry():'')+'<section class="wrap" id="library"></section>';if(h)hero();collection();
 }
 function dataFor(g){return g==='saved'?[...new Set([...favorites,...Object.keys(notes).filter(k=>notes[k]&&byId[k])])].map(id=>byId[id]):g==='index'?index:g==='museum'?museum:g==='all'?all:order}
 function card(x){return '<article class="card"><button class="artBtn" data-act="open" data-v="'+x.id+'"><div class="thumb '+x.group+'"><span class="missing">'+esc(x.id)+' · 前往原站查看 ↗</span><img loading="lazy" decoding="async" style="object-position:50% '+(x.focus||45)+'%" src="'+esc(x.img)+'" alt="'+esc(x.title)+'"></div><h3 title="'+esc(x.title)+'">'+esc(x.title)+'</h3><p>'+esc(x.sub)+'</p></button>'+heart(x.id,'cardFav')+'</article>'}
@@ -87,7 +90,7 @@ function collection(){
  (q?'<div class="bar">'+btn('search',icon('search',17)+'“'+esc(q)+'”')+'<span>找到 '+items.length+' 件</span>'+btn('clear','清除搜索 '+icon('close',14))+'</div>':'')+
  (showFilter?'<div class="bar"><select aria-label="地点" id="region">'+options(src.map(x=>x.place),place,'全部地点')+'</select><select aria-label="类别" id="kind">'+options(src.map(x=>x.kind),kind,'全部类别')+'</select>'+btn('resetFilter','重置')+'<span>'+num(items.length)+' 件</span></div>':'')+
  (group==='saved'?'<div class="bar"><span>本机收藏和有笔记的作品</span>'+btn('export','导出笔记与链接')+btn('import','导入收藏')+'</div>':'')+
- (group==='museum'?'<p class="hint">克利夫兰艺术博物馆开放典藏 · 选取唐卡、造像等作品，供壁画图像比较。</p>':group==='index'||(searchMode&&items.some(x=>x.group==='index'))?'<p class="hint">观藏公开目录快照 · 预览图由原站联网载入，点击作品可查出处。包括西藏及周边地区。</p>':'')+
+ (group==='museum'?'<p class="hint">从台北故宫、克利夫兰、大都会等馆藏中选取唐卡、造像与古画，供壁画图像比较。</p>':group==='index'||(searchMode&&items.some(x=>x.group==='index'))?'<p class="hint">观藏公开目录快照 · 预览图由原站联网载入，点击作品可查出处。包括西藏及周边地区。</p>':'')+
  '<div id="cards" class="cards '+(dense?'dense':'')+'">'+(items.length?items.slice(0,limit).map(card).join(''):'<div class="empty">'+(group==='saved'&&!src.length?'点画作旁的心形，就能在这里重看。':'没有符合条件的画作')+btn('clear','浏览所有作品','soft')+'</div>')+'</div><div id="more"></div>';
  more();
 }
@@ -98,10 +101,10 @@ function popup(content,style=''){
 function search(){
  popup('<div class="eyebrow">查找作品与地点</div><form id="query">'+icon('search',23)+'<input type="search" maxlength="100" autofocus autocomplete="off" placeholder="作品名、人物、地点或编号" aria-label="搜索内容" value="'+esc(q)+'"><button class="primary">搜索</button></form><div id="suggest"></div>','searchBox');
  let ip=$('#query input');ip.focus();ip.select();
- $('#query').onsubmit=e=>{e.preventDefault();goQuery(ip.value);remember(true)};
+ $('#query').onsubmit=e=>{e.preventDefault();const name=ip.value.trim(),m=figures.find(x=>norm(x.name)===norm(name)||(x.name==='准提佛母'&&name==='准提'));if(m)figure(m.id);else goQuery(name);remember(true)};
  ip.oninput=()=>{
  const term=ip.value.trim(),res=all.filter(x=>match(x,term)),ps=figures.filter(x=>norm(x.name+x.tib).includes(norm(term))),loc=DB.places.find(x=>x.name===term);
- $('#suggest').innerHTML=!term?'<p class="hint">从这里开始</p>'+chips(['米拉日巴','古格','托林寺','弥勒','观音','布达拉宫','坛城']):'<div class="bar"><span>'+res.length+' 件作品</span>'+(loc?btn('mapPlace',icon('pin',15)+'查看地标','soft',loc.name):'')+ps.slice(0,2).map(p=>btn('figure',esc(p.name)+' · 人物','soft',p.id)).join('')+'</div>'+res.slice(0,6).map(x=>btn('open','<span>'+esc(x.title)+'</span><small>'+esc(x.place)+'</small>','row',x.id)).join('')+(res.length?btn('query','查看全部 '+res.length+' 件 '+icon('arrow'),'source',term):'<p class="hint">换个写法，或减少搜索词再试。</p>');
+ $('#suggest').innerHTML=!term?'<p class="hint">从这里开始</p>'+btn('figure','准提佛母 · 一面镜子的故事','source','F001')+chips(['米拉日巴','古格','托林寺','弥勒','观音','布达拉宫','坛城']):'<div class="bar"><span>'+res.length+' 件作品</span>'+(loc?btn('mapPlace',icon('pin',15)+'查看地标','soft',loc.name):'')+ps.slice(0,2).map(p=>btn('figure',esc(p.name)+' · 故事','soft',p.id)).join('')+'</div>'+res.slice(0,6).map(x=>btn('open','<span>'+esc(x.title)+'</span><small>'+esc(x.place)+'</small>','row',x.id)).join('')+(res.length?btn('query','查看全部 '+res.length+' 件 '+icon('arrow'),'source',term):ps.length?'':'<p class="hint">换个写法，或减少搜索词再试。</p>');
  };ip.oninput()
 }
 function chips(words){return '<div class="chips">'+words.map(s=>btn('query',esc(s),'soft',s)).join('')+'</div>'}

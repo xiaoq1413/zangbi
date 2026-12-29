@@ -69,7 +69,7 @@ function viewer(){
  (p?btn('mapPlace',icon('pin',16)+esc(x.sub)+icon('right',14),'source',p.name):'<div class="muted">'+esc(x.sub)+'</div>')+text+
  '<div class="actions">'+btn('choose',icon('compare',17)+'双图对照','primary')+heart(x.id,'circle')+'</div>'+
  (x.points?'<div class="tour"><h4>局部导览</h4>'+x.points.map((a,i)=>btn('point','<strong>0'+(i+1)+'</strong><span>'+esc(a[2])+'<small>'+esc(a[3])+'</small></span>'+icon('right',15),'point',i)).join('')+'</div>':'')+
- (x.who&&figures.some(f=>f.name===x.who)?'<div class="chips">'+btn('figure',esc(x.who)+' · 人物档案 '+icon('right',13),'soft',figures.find(f=>f.name===x.who).id)+'</div>':'')+
+ personOnWork(x)+
  '<div class="note"><label for="note">看画笔记</label><textarea id="note" maxlength="2000" placeholder="随手记下细节，自动保存在本机…">'+esc(notes[x.id]||'')+'</textarea></div>'+credits(x)+'</aside></div>';
  $('#note').oninput=e=>{if(e.target.value.trim())notes[x.id]=e.target.value;else delete notes[x.id];persist()};
  }

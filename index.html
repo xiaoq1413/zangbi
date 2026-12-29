@@ -5,7 +5,7 @@
 <meta name="format-detection" content="telephone=no,email=no">
 <meta name="theme-color" content="#131310">
 <meta name="referrer" content="no-referrer">
-<title>藏壁图志 · 西藏壁画与喜马拉雅艺术</title>
+<title>藏壁图志 · 西藏壁画与主尊故事</title>
 <meta name="description" content="走进西藏壁画，循寺庙地图、人物与年代探索喜马拉雅艺术。五条专题看画路线，支持放大细读与跨馆对照。">
 <meta property="og:title" content="藏壁图志 · 西藏壁画与喜马拉雅艺术">
 <meta property="og:description" content="从古格红殿到白居寺，放大细节，探索五条看画路线。">
@@ -16,6 +16,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="portraits.css?v=2">
 </head><body>
 <header id="top"></header>
 <main id="main"><div style="background:#141310;color:#f2eada;padding:5vw;min-height:65vh">
@@ -23,7 +24,7 @@
 <img width="100%" src="assets/commons/guge-01.jpg" alt="古格红殿 · 耶舍出家">
 <p>古格王国遗址 · 红殿　《耶舍出家》</p><p>摄影 Peter van Ham · 公版图像</p>
 <p>正在打开图志…　<a href="./" style="color:#e3be81">重新加载</a></p></div></main>
-<footer><span>藏壁图志　·　西藏壁画与喜马拉雅艺术</span><button data-act="about">关于图志与图源 ↗</button></footer>
+<footer><span>藏壁图志　·　西藏壁画与喜马拉雅艺术</span><a href="dao/index.html" class="source">道境图志 ↗</a><button data-act="about">关于图志与图源 ↗</button></footer>
 <dialog id="lens"></dialog><dialog id="box"></dialog>
 <div role="status" id="toast"></div>
 <style>dialog:not([open]){display:none}.wxold dialog[open]{position:fixed;display:block;top:0;bottom:0;left:0;right:0;z-index:100;margin:auto;overflow:auto}.wxold #box[open]{z-index:110;box-shadow:0 0 0 100vh #090907b0}.wxlock{overflow:hidden}@supports not (aspect-ratio:1){.thumb{height:24vw}.persons figure{height:32vw}}@media(max-width:680px){body{-webkit-text-size-adjust:100%}.thumb img{border-radius:4px}}</style>
@@ -40,7 +41,9 @@ Array.prototype.forEach.call(document.querySelectorAll('dialog'),function(el){
 </script>
 <script src="data.js"></script>
 <script src="atlas.js"></script>
-<script src="app.js"></script>
-<script src="viewer.js"></script>
-<script src="explore.js"></script>
+<script src="readings.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="viewer.js?v=2"></script>
+<script src="portraits.js?v=2"></script>
+<script src="explore.js?v=2"></script>
 </body></html>

@@ -1,0 +1,43 @@
+.shelf,.shelf button,.pHead,.modes,.subNote,.pToggle,.tailBtns{display:flex;align-items:center}
+.shelf{margin:22px var(--gutter) 0;justify-content:space-between;gap:12px;padding:10px 18px 10px 10px;border:var(--line);border-radius:8px;background:linear-gradient(117deg,#2f281b,#1d1b15)}
+.shelf button:first-child{text-align:left;gap:16px}.shelf img{width:62px;height:66px;object-fit:cover;object-position:50% 23%;border-radius:4px}
+.shelf small,.pHead small,#box.book h4,.portraitName small{color:var(--gold);letter-spacing:.08em}.shelf strong{display:block;font:21px/1.5 var(--serif)}
+.pHead,.subNote,.tailBtns{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pHead{margin:42px 0 25px}.pHead h1{font-size:clamp(32px,3.4vw,54px);margin-top:12px}
+.modes,.pToggle{background:#ffffff08;border:var(--line);border-radius:5px;padding:3px}
+.modes button,.pToggle button{padding:7px 14px;border-radius:3px}.modes button.on,.pToggle button.on{color:#221d14;background:#edcf97}
+.groups button{padding:8px 0}.groups button.on{box-shadow:inset 0 -2px var(--gold)}
+.reliquary .groups{border-top:var(--line);padding-top:12px;margin:0 0 6px;gap:8px 22px}
+.reliquary .groups input{font-size:16px;padding:7px 12px}
+.subNote{margin:12px 0 18px}.subNote small{letter-spacing:.015em}
+.reliquary .persons{gap:32px 22px}.reliquary .persons button{padding:0;border:0;align-self:start;min-width:0}
+.reliquary .persons figure,.folio figure{width:100%;aspect-ratio:1;position:relative;margin:0;display:block;overflow:hidden;border-radius:6px;background:#201d17}
+.reliquary .persons figure{margin-bottom:13px}.persons button .ask{color:var(--dim);display:block;font-size:14px;line-height:1.6}
+.reliquary .persons figure img,.folio figure img,.painted,.ghost,.mirror{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#100f0d}
+.ghost,.mirror{display:grid;place-items:center;background:radial-gradient(ellipse,#44351e,#1c1a15)}.ghost .seal,.mirror .seal{width:44%;height:44%}
+.ghost{opacity:.5}.persons .noart .ghost{opacity:1}
+.painted{background-size:300% 300%;background-repeat:no-repeat;transition:transform .4s}
+.persons button:hover .painted{transform:scale(1.025)}
+#box.book{width:min(740px,96vw);padding:0;background:#1c1c17;overscroll-behavior:contain;max-height:92vh;max-height:92dvh}
+#box.book>.x{position:sticky;float:right;z-index:3;top:10px;right:10px;margin:10px 10px -50px 0;background:#191814dc;border:var(--line);border-radius:50%;width:40px;height:40px}
+.readTop{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:26px;background:linear-gradient(125deg,#392716,#23211a);padding:30px;border-bottom:var(--line)}
+.portraitName{overflow-wrap:anywhere}.portraitName h2{margin:12px 0}.portraitName [lang]{font-size:17px;color:var(--gold)}
+.folio{text-align:center;min-width:0}.folio small{display:block;margin:6px auto}.pToggle{justify-content:center;width:max-content;max-width:100%;margin:auto;flex-wrap:wrap;border:none}.pToggle:empty{display:none}.pToggle button{font-size:12px;padding:6px 10px}
+.paper{padding:3px 35px 32px}.paper h4{font:600 18px var(--serif);margin:26px 0 8px}
+#box.book p{font-size:16px;line-height:1.95;color:#e3dccd;white-space:pre-line}
+#box.book .portraitName p{font:21px/1.6 var(--serif);margin:14px 0 0;color:#f9efda}
+.verse{font:500 19px/1.9 var(--serif);white-space:pre-line;user-select:text;overflow-wrap:anywhere;background:#312b20;color:#f3ddaa;padding:16px;margin:14px 0 6px;border-left:2px solid #c19450}
+.extra{border-top:var(--line);margin:12px 0}.extra summary{padding:14px 0 4px;cursor:pointer;color:#edd1a0;font-size:15px}.refList{display:grid;gap:14px;margin-top:14px}.refList a{display:block;width:fit-content;font-size:14px}
+.artLine{display:flex;margin:12px 0;gap:12px;overflow:auto;scroll-snap-type:x proximity;padding-bottom:6px}.artLine button{display:block;text-align:left;width:150px;flex:none;scroll-snap-align:start;align-self:flex-start}.artLine img{width:100%;height:145px;object-fit:contain;background:#12120e;border-radius:4px}.artLine small{display:block;font-size:12px}
+.tailBtns{margin-top:24px;justify-content:start}.tailBtns button:last-child{margin-left:auto}.copyLink{width:100%;margin-top:18px}
+@media(max-width:700px){
+ .shelf{padding:7px 10px 7px 7px;margin-top:14px;gap:7px}.shelf strong{font-size:16px}.shelf img{width:43px;height:57px}.shelf small{font-size:11px}.shelf button:first-child{gap:9px}.shelf button:first-child svg{display:none}.shelf button:last-child{font-size:12px;gap:1px}
+ .pHead{margin:24px 0 16px;gap:16px}.pHead h1{margin:8px 0 0}.modes{width:100%}.modes button{flex:1;white-space:nowrap;font-size:14px;padding:7px 4px}.reliquary .groups{gap:5px 14px}.reliquary .groups input{width:100%}
+ .subNote{gap:5px;align-items:center;margin-bottom:16px}.subNote small{font-size:11px;max-width:72%}.subNote button{font-size:12px;gap:2px}.reliquary .persons{gap:23px 13px}
+ .reliquary .persons small{font-size:11px}.reliquary .persons figure{margin-bottom:7px}.reliquary .persons button div{font-size:18px;margin:5px 0}.persons button .ask{font-size:13px}
+ .readTop{padding:18px 16px 17px;gap:14px;grid-template-columns:47% 1fr;align-items:center}.portraitName h2{font-size:22px;margin:6px 0}.portraitName{padding-top:20px}.portraitName small{letter-spacing:0;font-size:11px}.portraitName [lang]{font-size:14px}.folio small{font-size:10px}.pToggle{gap:0;padding:1px}.pToggle button{font-size:11px;padding:6px 5px}#box.book .portraitName p{font-size:16px;margin-top:10px}.paper{padding:1px 19px 24px}#box.book p{font-size:15px;line-height:1.86}.tailBtns button{font-size:12px;padding:5px 8px}.verse{font-size:17px}
+}
+@media(max-width:400px){.shelf button:last-child{display:none}.shelf button:first-child{width:100%;justify-content:flex-start}.shelf button:first-child svg{display:block;margin-left:auto}}
+@supports not (aspect-ratio:1){.reliquary .persons figure,.folio figure{padding-bottom:100%;height:0}}
+.daoLink{color:var(--gold);font-size:13px;letter-spacing:0;margin-left:auto}.pHead>div:first-child{flex:1}.pHead .eyebrow{width:min(350px,100%)}.folio figure .fullFolio{position:absolute;z-index:1;right:6px;bottom:6px;font-size:12px;padding:4px 8px;background:#0b0c0dbc;border:1px solid #fff4;border-radius:4px}
+@media(max-width:700px){.pHead>div:first-child{flex:1 0 100%}.pHead .eyebrow{width:100%}.pHead{margin:19px 0 12px;gap:12px}.pHead h1{font-size:29px}.reliquary .groups{gap:4px 14px;padding-top:6px}.reliquary .groups input{width:100%;height:36px}.reliquary .subNote{margin:8px 0 12px}.shelf button:last-child{white-space:nowrap}.folio figure .fullFolio{font-size:11px}}
