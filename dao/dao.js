@@ -66,7 +66,7 @@ const refList = a => !a.refs || !a.refs.length ? '' :
 function masthead(k,home) {
   const active = k==='viewer' ? 'art':k;
   mast.innerHTML = `<div class="wrap bar">
-    ${home?`<a class="headlink" href="../index.html#people">${icon('back')}藏壁图志</a>`:`<a class="brand" href="#home">道境图志</a>`}
+    ${home?`<a class="headlink" href="../index.html">${icon('back')}三家图志</a>`:`<a class="brand" href="#home">道境图志</a>`}
     <nav aria-label="主导航">${Object.keys(headings).map(tab =>
       `<a href="#${tab}" ${active===tab?'aria-current="page"':''}>${icon(tab)}${headings[tab]}</a>`).join('')}</nav>
     <a class="lookup" href="#search" aria-label="搜索">${icon('search')}搜索</a></div>`;
@@ -247,7 +247,7 @@ function dossier(k,x) {
       ${x.license?ext('图像许可 · '+x.license,x.licenseUrl):''}</div>` :
     person ? `<h2>${esc(x.ask)}</h2><p>${esc(x.story)}</p>
     <h2>识像与来历</h2><p>${esc(x.icon)}</p>
-    ${daily(x)}<h2>在谱系中</h2>${kinship(x)}
+    ${daily(x)}<a class="joinRead" href="../index.html#read/${({D18:2,L019:5,D08:4,D03:7,D09:6,D10:3})[x.id]||1}">延伸阅读　·　同一件事，三家怎样看 ↗</a><h2>在谱系中</h2>${kinship(x)}
     <h2>相关地点</h2><p>${esc(x.place)}</p>` :
     `<h2>宫观故事</h2><p>${esc(x.story)}</p><h2>到此看什么</h2><p>${esc(x.see)}</p>`;
   return `<article class="wrap dossier ${k}entry">

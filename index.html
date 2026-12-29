@@ -1,50 +1,22 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="format-detection" content="telephone=no,email=no">
-<meta name="theme-color" content="#131310">
-<meta name="referrer" content="no-referrer">
-<title>藏壁图志 · 西藏壁画与主尊故事</title>
-<meta name="description" content="走进西藏壁画，循寺庙地图、人物与年代探索喜马拉雅艺术。五条专题看画路线，支持放大细读与跨馆对照。">
-<meta property="og:title" content="藏壁图志 · 西藏壁画与喜马拉雅艺术">
-<meta property="og:description" content="从古格红殿到白居寺，放大细节，探索五条看画路线。">
-<meta property="og:image" content="https://xiaoq1413.github.io/zangbi/assets/commons/guge-01.jpg">
-<meta property="og:type" content="website">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ec"><meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<link rel="preload" as="image" href="assets/commons/guge-01.jpg">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="atlas.css">
-<link rel="stylesheet" href="portraits.css?v=4">
-</head><body>
-<header id="top"></header>
-<main id="main"><div style="background:#141310;color:#f2eada;padding:5vw;min-height:65vh">
-<h1 style="font:30px serif;margin:1.3em 0">藏壁图志</h1>
-<img width="100%" src="assets/commons/guge-01.jpg" alt="古格红殿 · 耶舍出家">
-<p>古格王国遗址 · 红殿　《耶舍出家》</p><p>摄影 Peter van Ham · 公版图像</p>
-<p>正在打开图志…　<a href="./" style="color:#e3be81">重新加载</a></p></div></main>
-<footer><span>藏壁图志　·　西藏壁画与喜马拉雅艺术</span><a href="dao/index.html" class="source">道境图志 ↗</a><button data-act="about">关于图志与图源 ↗</button></footer>
-<dialog id="lens"></dialog><dialog id="box"></dialog>
-<div role="status" id="toast"></div>
-<style>dialog:not([open]){display:none}.wxold dialog[open]{position:fixed;display:block;top:0;bottom:0;left:0;right:0;z-index:100;margin:auto;overflow:auto}.wxold #box[open]{z-index:110;box-shadow:0 0 0 100vh #090907b0}.wxlock{overflow:hidden}@supports not (aspect-ratio:1){.thumb{height:24vw}.persons figure{height:32vw}}@media(max-width:680px){body{-webkit-text-size-adjust:100%}.thumb img{border-radius:4px}}</style>
+<title>三家图志 · 儒释道</title><meta property="og:title" content="三家图志 · 在古画里遇见儒释道">
+<meta property="og:image" content="https://xiaoq1413.github.io/zangbi/ru/R001.webp">
+<meta name="description" content="读儒家先贤、藏地壁画与道教神谱。从生活中的一件事出发，打开三家的原典、故事与日课。">
 <script>
-if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
-if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return this.split(a).join(b)};
-if(!window.ResizeObserver)window.ResizeObserver=function(fn){this.observe=function(){window.addEventListener('resize',fn);requestAnimationFrame(fn)};this.disconnect=function(){window.removeEventListener('resize',fn)}};
-Array.prototype.forEach.call(document.querySelectorAll('dialog'),function(el){
- if(el.showModal)return;
- document.body.classList.add('wxold');
- el.showModal=function(){el.open=true;el.setAttribute('open','');document.body.classList.add('wxlock')};
- el.close=function(){el.open=false;el.removeAttribute('open');if(!document.querySelector('dialog[open]'))document.body.classList.remove('wxlock')};
-});
+function oldRoute(){
+ const h=location.hash.slice(1),f=new URLSearchParams(location.search).get('figure');
+ if(/^(home|people|sects|places|history|tours|ancient|tour[1-5]|figure-[FP]\d+|[ACM]\d+)$/.test(h)||((!h||h==='wechat_redirect')&&/^[FP]\d+$/.test(f||''))){
+ location.replace('./fo.html'+location.search+(h==='wechat_redirect'?'':location.hash));return true}
+ return false
+}
+oldRoute();
 </script>
-<script src="data.js"></script>
-<script src="atlas.js"></script>
-<script src="readings.js?v=2"></script>
-<script src="app.js?v=3"></script>
-<script src="viewer.js?v=2"></script>
-<script src="study.js?v=5"></script>
-<script src="portraits.js?v=4"></script>
-<script src="explore.js?v=2"></script>
-</body></html>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="book.css?v=1">
+<script defer src="book-data.js?v=1"></script><script defer src="reads.js?v=1"></script><script defer src="book.js?v=1"></script></head>
+<body><header><div class="cap"><a class="logo" href="#top"><i>三</i>三家图志</a><nav><a href="#read">对读</a><a href="#find">检索</a><a href="#desk">书房</a></nav></div></header>
+<main id="page"><h1>三家图志</h1><p><a href="#ru">儒 · 先贤</a>　<a href="fo.html">释 · 藏壁</a>　<a href="dao/index.html">道 · 道境</a></p></main>
+<footer><a href="#top">三家图志</a>　/　<a href="#about">凡例与图源</a>　/　<a href="#desk">我的书房</a></footer><div id="msg" role="status"></div></body></html>
